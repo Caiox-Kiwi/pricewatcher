@@ -1,0 +1,1 @@
+"""PriceWatcher: monitor de preços."""

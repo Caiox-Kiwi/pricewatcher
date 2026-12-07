@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PriceWatcher</title>
+  <link rel="stylesheet" href="/static/estilo.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>🏷️ Price<span>Watcher</span></h1>
+    <div class="topo__acoes">
+      <label class="filtro"><input type="checkbox" id="so-favoritos" /> Só favoritos</label>
+      <button class="sino" id="btn-alertas" aria-label="Alertas">🔔<span id="contador" hidden></span></button>
+    </div>
+    <div class="painel-alertas" id="painel-alertas" hidden>
+      <h3>Alertas</h3>
+      <ul id="lista-alertas"></ul>
+    </div>
+  </header>
+
+  <main>
+    <form class="adicionar" id="form-novo">
+      <input name="url" type="url" required placeholder="Cole o link do produto (Kabum, Amazon, Magalu...)" />
+      <input name="nome" required placeholder="Nome (ex.: Teclado mecânico)" />
+      <input name="preco_alvo" type="number" step="0.01" min="0" placeholder="Preço-alvo R$" />
+      <button>Monitorar</button>
+      <details class="avancado">
+        <summary>Avançado</summary>
+        <input name="seletor" placeholder="Seletor CSS do preço (opcional), ex.: .price-tag" />
+      </details>
+      <p class="mensagem" id="mensagem"></p>
+    </form>
+
+    <section class="grade" id="produtos"></section>
+  </main>
+
+  <dialog id="detalhe"></dialog>
+
+  <script src="/static/grafico.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
